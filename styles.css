@@ -1,0 +1,336 @@
+:root {
+    --primary-color: #ff69b4; /* Rosado Lindo */
+    --secondary-color: #8a2be2; /* Violeta */
+    --background-light: #fdf6ff; /* Fondo muy claro */
+    --text-dark: #333;
+    --success-color: #28a745; /* Verde */
+    --pending-color: #dc3545; /* Rojo */
+    --edit-color: #ffc107; /* Amarillo */
+    --max-content-width: 1100px; /* Añadido: Máximo ancho para centrar el contenido */
+}
+
+* {
+    box-sizing: border-box; /* Fundamental: Asegura que el padding no cause desbordamiento */
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--background-light);
+    color: var(--text-dark);
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* --- CENTRADO Y ANCHO MÁXIMO DEL CONTENIDO PRINCIPAL --- */
+/* Esta es la clave para que todo esté centrado y no se desborde en pantallas grandes. */
+.tabs-container,
+#ventas,
+#pagos {
+    width: 100%;
+    max-width: var(--max-content-width); 
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 15px; /* Pequeño padding a los lados para que el contenido no pegue al borde */
+}
+
+/* El header no usa el centrado del contenedor principal, lo aplicamos directamente: */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--primary-color);
+}
+
+h1 {
+    font-size: 2.5em;
+    border-bottom: 3px solid var(--secondary-color);
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+h2 {
+    color: var(--secondary-color);
+    margin: 25px 0 15px 0;
+    font-size: 1.5em;
+}
+
+/* --- Estilos de Pestañas --- */
+.tabs-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    /* Se elimina padding en este contenedor ya que lo tiene el padre */
+    padding: 0;
+}
+
+.tab-button {
+    padding: 15px 30px;
+    cursor: pointer;
+    background-color: transparent;
+    border: none;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+    flex-grow: 1;
+    text-align: center;
+}
+
+.tab-button:hover {
+    background-color: #f0e6ff;
+}
+
+.tab-button.active {
+    color: var(--primary-color);
+    border-bottom: 4px solid var(--primary-color);
+}
+
+.tab-content {
+    display: none;
+    /* Se ajusta el padding, el contenedor padre ya tiene espaciado lateral */
+    padding: 0; 
+}
+
+.tab-content.active {
+    display: block;
+    /* Aplicamos el padding interno de la tarjeta/contenido */
+    padding: 10px;
+}
+
+/* --- Estilos de Tarjeta/Formulario --- */
+.card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.form-card {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.form-group {
+    flex: 1 1 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.half-width {
+    /* Ajustamos el 50% para que reste el espacio exacto del gap, no 15px */
+    flex: 1 1 calc(50% - 7.5px); /* 7.5px es la mitad del gap de 15px */
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: var(--secondary-color);
+}
+
+input[type="text"], input[type="number"], select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+    transition: border-color 0.3s;
+    /* Aseguramos que los inputs siempre ocupen todo el ancho de su grupo */
+    width: 100%; 
+}
+
+input[type="text"]:focus, input[type="number"]:focus, select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 5px rgba(255, 105, 180, 0.5);
+}
+
+.usd-display {
+    padding: 10px;
+    background-color: #e9ecef;
+    border-radius: 5px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* --- Botones --- */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.primary-btn:hover {
+    background-color: #e85a9f;
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background-color: #ccc;
+    color: var(--text-dark);
+}
+
+.secondary-btn:hover {
+    background-color: #bbb;
+    transform: translateY(-2px);
+}
+
+/* --- Tabla de Ventas --- */
+.table-container {
+    overflow-x: auto; /* Permite el scroll horizontal en la tabla */
+    /* Aseguramos que el contenedor de la tabla ocupe todo el ancho disponible */
+    width: 100%; 
+}
+
+#ventas-tabla {
+    width: 100%;
+    min-width: 700px; /* Fuerza el ancho mínimo para mantener las columnas legibles */
+    border-collapse: collapse;
+    text-align: left;
+}
+
+#ventas-tabla th, #ventas-tabla td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+#ventas-tabla th {
+    background-color: var(--background-light);
+    color: var(--secondary-color);
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+/* Estados de Fila */
+.estado-pagado {
+    background-color: #d4edda !important; /* Verde claro */
+    color: var(--success-color);
+    font-weight: bold;
+}
+
+.estado-pendiente {
+    color: var(--pending-color);
+    font-weight: bold;
+}
+
+/* Feedback Visual Temporal */
+.feedback-edit {
+    background-color: #fff3cd !important; /* Amarillo muy claro */
+    transition: background-color 0.5s;
+}
+
+.feedback-delete {
+    background-color: #f8d7da !important; /* Rojo muy claro */
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+}
+
+
+/* Botones de Acción de Tabla */
+.action-btn {
+    padding: 5px 10px;
+    margin: 2px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+}
+
+.btn-modificar { background-color: var(--edit-color); color: var(--text-dark); }
+.btn-pagar { background-color: var(--success-color); color: white; }
+.btn-eliminar { background-color: var(--pending-color); color: white; }
+
+/* --- Pagos Recibidos (Tarjetas) --- */
+.pagos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.pago-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    border-left: 5px solid var(--secondary-color);
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.pago-card:hover {
+    transform: translateY(-5px);
+}
+
+.pago-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.pago-card p {
+    margin-bottom: 5px;
+}
+
+.pago-card .monto {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: var(--success-color);
+    margin-top: 10px;
+}
+
+.pago-card .btn-eliminar {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: var(--pending-color);
+    color: white;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    line-height: 30px;
+    text-align: center;
+}
+
+.pago-card.feedback-delete {
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+}
+
+/* --- Media Query para Móviles --- */
+@media (max-width: 768px) {
+    /* La clave: Reducimos el padding del contenedor principal para que quepa en el móvil */
+    .tabs-container,
+    #ventas,
+    #pagos {
+        padding: 0 5px; 
+    }
+    
+    body {
+        /* También reducimos el padding del body si está causando desbordamiento */
+        padding: 10px 5px; 
+    }
+    
+    /* El formulario de dos columnas pasa a una sola columna */
+    .form-group.half-width {
+        flex: 1 1 100%;
+        /* El margin ya lo maneja el gap, no se necesita ajuste adicional */
+    }
+
+    /* Reducimos el padding de las tarjetas para maximizar el espacio de contenido */
+    .card {
+        padding: 15px;
+    }
+}

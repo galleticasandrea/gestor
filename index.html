@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍪 Gestión de Galletas</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <h1>🍪 Gestión de Galletas</h1>
+    </header>
+
+    <div class="tabs-container">
+        <div class="tab-button active" data-tab="ventas">🛍️ Gestor de Ventas</div>
+        <div class="tab-button" data-tab="pagos">💰 Pagos Recibidos</div>
+    </div>
+
+    <div id="ventas" class="tab-content active">
+        <h2>🛍️ Nueva Venta</h2>
+        <form id="venta-form" class="card form-card">
+            <input type="hidden" id="venta-id">
+            <div class="form-group">
+                <label for="cliente">Cliente:</label>
+                <input type="text" id="cliente" required>
+            </div>
+            <div class="form-group half-width">
+                <label for="cantidad">Paquetes:</label>
+                <input type="number" id="cantidad" required min="1" value="1"> 
+            </div>
+            <div class="form-group half-width">
+                <label for="tipo-paquete">Tipo:</label>
+                <select id="tipo-paquete" required>
+                    <option value="3">3 Galletas</option>
+                    <option value="6" selected>6 Galletas</option>
+                </select>
+            </div>
+            <div class="form-group half-width">
+                <label for="monto-bs">Monto (Bs):</label>
+                <input type="number" id="monto-bs" required min="0.01" step="0.01">
+            </div>
+            <div class="form-group half-width">
+                <label for="tasa-cambio">Tasa de Cambio:</label>
+                <input type="number" id="tasa-cambio" required min="0.01" step="0.01">
+            </div>
+            <div class="form-group">
+                <label>Monto ($):</label>
+                <span id="monto-usd-display" class="usd-display">0.00 $</span>
+            </div>
+            <button type="submit" id="submit-venta-btn" class="btn primary-btn">
+                <i class="fas fa-plus-circle"></i> Registrar Venta
+            </button>
+            <button type="button" id="cancelar-venta-btn" class="btn secondary-btn" style="display:none;">
+                <i class="fas fa-times-circle"></i> Cancelar Edición
+            </button>
+        </form>
+
+        <h2>📋 Historial de Ventas</h2>
+        <div class="table-container card">
+            <table id="ventas-tabla">
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Paquetes</th>
+                        <th>Bs</th>
+                        <th>$</th>
+                        <th>Tipo</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+    </div> <div id="pagos" class="tab-content">
+        <h2>💰 Registrar Pago</h2>
+        <form id="pago-form" class="card form-card">
+            
+            <div class="form-group half-width">
+                <label for="pago-referencia">Nombre:</label>
+                <input type="text" id="pago-referencia" required>
+            </div>
+            
+            <div class="form-group half-width">
+                <label for="pago-monto-bs">Monto (Bs):</label>
+                <input type="number" id="pago-monto-bs" required min="0.01" step="0.01">
+            </div>
+            
+            <button type="submit" class="btn primary-btn">
+                <i class="fas fa-money-check-alt"></i> Registrar Pago
+            </button>
+        </form>
+
+        <h2>💳 Pagos Recibidos</h2>
+        <div id="pagos-container" class="pagos-grid">
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
